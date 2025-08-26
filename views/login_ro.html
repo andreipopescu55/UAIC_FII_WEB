@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>The Game of Superheroes</title>
+    <link rel="stylesheet" href="../shared/login.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo"/>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+
+        <div class="menu">
+          <li><a href="/register">Inregistreaza-te</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Schimbă în engleză" title="Schimbă în engleză">
+              GB
+            </button>
+          </li>
+        </div>
+      </ul>
+    </nav>
+    <div class="container">
+      <div class="form-container">
+        <h2>Bine ai revenit!</h2>
+        <form action="/login" method="post" autocomplete="off">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Parola</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <div class="form-group">
+            <button type="submit">Autentifica-te</button>
+          </div>
+        </form>
+        <div>
+          <p class="text-negru">
+            Nu ai un cont? <a href="/register">Inregistreaza-te acum!</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      function switchLanguage() {
+        fetch("/login", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "english" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+  </body>
+</html>

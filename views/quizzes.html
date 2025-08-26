@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../shared/quizzes.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>The Game of Superheroes</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+        <ul class="menu">
+          <li><a href="/home">Home</a></li>
+          <li><a href="/profile">Profile</a></li>
+          <li class="quizzes"><a href="/quizzes">Quizzes</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/logout">Logout</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Switch to Romanian" title="Switch to Romanian">
+              🇷🇴
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2 class="difficulty-title">Choose your difficulty</h2>
+      <div class="difficulty-list">
+        <div class="tooltip-container">
+          <a href="/quizzes/easy" class="difficulty-button easy" id="easy-btn">Easy</a>
+          <span class="tooltip-text">Unlocked</span>
+        </div>
+        <div class="tooltip-container">
+          <a href="/quizzes/medium" class="difficulty-button medium" id="medium-btn">Medium</a>
+          <span class="tooltip-text"></span>
+        </div>
+        <div class="tooltip-container">
+          <a href="/quizzes/hard" class="difficulty-button hard" id="hard-btn">Hard</a>
+          <span class="tooltip-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("/api/userscores")
+          .then(response => response.json())
+          .then(data => {
+            let totalScore = 0;
+            data.forEach(entry => {
+              if (entry && typeof entry.score === "number") {
+                totalScore += entry.score;
+              }
+            });
+
+            if (totalScore < 300) {
+              const mediumBtn = document.getElementById("medium-btn");
+              mediumBtn.classList.add("disabled");
+              mediumBtn.href = "javascript:void(0);";
+              const tooltip = mediumBtn.nextElementSibling;
+              tooltip.textContent = "You need at least 300 points to unlock Medium difficulty";
+            }
+
+            if (totalScore < 850) {
+              const hardBtn = document.getElementById("hard-btn");
+              hardBtn.classList.add("disabled");
+              hardBtn.href = "javascript:void(0);";
+              const tooltip = hardBtn.nextElementSibling;
+              tooltip.textContent = "You need at least 850 points to unlock Hard difficulty";
+            }
+          })
+          .catch(error => {
+            console.error("Error fetching scores:", error);
+          });
+      });
+      
+      function switchLanguage() {
+        fetch("/quizzes", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "romanian" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+body {
+  font-family: cursive;
+  margin-top: 100px;
+  background-color: #633bbc;
+  background: black;
+  background-repeat: no-repeat;
+}
+
+.container {
+  display: inline-block;
+}
+
+.profile-container {
+  display: inline-block;
+}
+
+.separator {
+  height: 1px;
+  background: linear-gradient(90deg, #f9d423, #ff6f61);
+  margin-top: 20px;
+  border-radius: 1px;
+}
+
+.name {
+  color: #ffd966; /* warm yellow */
+  font-size: 32px;
+  margin-top: 20px;
+  padding: 10px;
+  text-shadow: 0 0 5px #ffdd57;
+}
+
+.user-details {
+  list-style-type: none;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.user-details li {
+  color: #e0e0ff;
+  margin-bottom: 10px;
+  font-size: 18px;
+  text-shadow: 0 0 3px #5533aa;
+}
+
+.user-details li::before {
+  content: "\2022";
+  color: #ff6f61; /* coral */
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+.occupation {
+  color: #aad4f5; /* soft blue */
+  font-style: italic;
+  font-weight: 600;
+}
+
+.country {
+  color: #ffa500; /* orange */
+  font-weight: bold;
+}
+
+/* Container for the scores */
+.scores-list {
+  margin-top: 30px;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  padding: 25px 30px;
+  border-radius: 25px;
+  box-shadow: 12px 12px 25px rgba(101, 35, 255, 0.7), -12px -12px 25px rgba(37, 117, 252, 0.7);
+  max-width: 420px;
+  margin-left: 40px; /* move container a bit to the right */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f0f8ff;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Header above scores */
+.container > h2 {
+  font-size: 36px;
+  color: #ffde59;
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow:
+    0 0 8px #ffde59,
+    0 0 15px #ff6f61;
+  letter-spacing: 1.2px;
+}
+
+/* Each individual score item */
+.score-item {
+  font-size: 22px;
+  padding: 14px 24px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: default;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  color: #e0e0ff;
+  box-shadow: 1px 1px 4px rgba(101, 35, 255, 0.3);
+}
+
+/* Hover effect */
+.score-item:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 15px #6a11cb;
+  color: #fff;
+}
+
+/* Difficulty colors */
+.score-item[data-difficulty="easy"] strong {
+  color: #f9d423; /* bright yellow */
+  text-shadow: 0 0 5px #d1b100;
+}
+
+.score-item[data-difficulty="medium"] strong {
+  color: #f08a5d; /* warm orange */
+  text-shadow: 0 0 5px #bf3e36;
+}
+
+.score-item[data-difficulty="hard"] strong {
+  color: #b83b5e; /* rich magenta */
+  text-shadow: 0 0 5px #7a2741;
+}
+
+.score-item:last-child {
+  border-bottom: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .scores-list {
+    max-width: 100%;
+    padding: 20px;
+    margin-left: 20px;
+  }
+
+  .score-item {
+    font-size: 20px;
+    padding: 12px 20px;
+  }
+
+  .container > h2 {
+    font-size: 28px;
+  }
+}
+
+/* Media Queries */
+
+@media (max-width: 768px) {
+  .name {
+    font-size: 24px;
+  }
+
+  .user-details {
+    font-size: 18px;
+  }
+}
+
+.card {
+  width: auto;
+  height: auto;
+  border-radius: 30px;
+  background: #212121;
+  box-shadow: 15px 15px 30px rgb(25, 25, 25), -15px -15px 30px rgb(60, 60, 60);
+}

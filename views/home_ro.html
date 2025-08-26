@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../shared/home.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>The Game of Superheroes</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo"/>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+        <div class="menu">
+          <li><a href="/home">Acasă</a></li>
+          <li><a href="/profile">Profil</a></li>
+          <li class="quizzes">
+            <a href="/quizzes">Teste</a>
+          </li>
+          <li><a href="/about">Despre noi</a></li>
+          <li><a href="/logout">Deconectează-te</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Schimbă în engleză" title="Schimbă în engleză">
+              🇬🇧
+            </button>
+          </li>
+        </div>
+      </ul>
+    </nav>
+    <div class="hero-image">
+      <div class="hero-text">
+        <h1 style="font-size: 60px">The Game of SuperHeroes</h1>
+        <p style="font-size: 40px">
+          The Game of SuperHeroes este un joc web educativ care sprijină dezvoltarea cunoștințelor adolescenților printr-o experiență interactivă cu super-eroi, misiuni și provocări tematice.
+        </p>
+      </div>
+    </div>
+    <div class="leaderboardContainer">
+      <div class="leaderboard">
+        <h2>Clasament</h2>
+        <ol id="leaderboard-list" aria-live="polite" aria-label="Clasamentul cu scoruri">
+          <li>Se incarcă clasamentul..</li>
+        </ol>
+      </div>
+      <div class="leaderboard-p">
+        <p>Cei mai de succes utilizatori de pe site-ul nostru</p>
+      </div>
+      <div class="etiqImg">
+        <img src="../shared/imagini/continua.jpg" alt="Imagine cu Omul Păianjen"/>
+      </div>
+    </div>
+    <script>
+      $(document).ready(function() {
+        $.ajax({
+          url: '/api/leaderboard',
+          method: 'GET',
+          dataType: 'xml',
+          success: function(data) {
+            console.log(data);
+
+            const items = $(data).find('item');
+            let leaderboardHTML = '';
+            items.each(function(index) {
+              const title = $(this).find('title').text();
+              const description = $(this).find('description').text();
+              leaderboardHTML += `<li>${title} - ${description}</li>`;
+            });
+            $('#leaderboard-list').html(leaderboardHTML);
+          },
+          error: function(error) {
+            console.error('Error:', error);
+          }
+        });
+      });
+
+      function switchLanguage() {
+        fetch("/home", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "english" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+body {
+  font-family: cursive;
+  margin-top: 100px;
+  background-color: #633bbc;
+  background: black;
+  background-repeat: no-repeat;
+  align-items: center;
+}
+
+/* Header styles */
+header {
+  color: #fff;
+  padding: 20px;
+}
+
+header h1 {
+  margin-top: 0;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.container h2 {
+  color: white;
+  font-size: 30px;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.learn {
+  position: relative;
+}
+
+/* Container styles */
+.container {
+  height: 100vh; /* full viewport height */
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;     /* center vertically */
+  flex-direction: column;  /* stack children vertically */
+}
+
+/* Difficulty list styles */
+.difficulty-list {
+  display: flex;
+  flex-direction: column; /* vertical stack */
+  gap: 1.5rem;            /* space between buttons */
+  align-items: center;    /* center horizontally */
+  margin-top: 2rem;
+}
+
+.difficulty-button {
+  padding: 18px 40px;     /* bigger buttons */
+  font-size: 1.5rem;      /* bigger text */
+  border-radius: 12px;
+  width: 200px;           /* fixed width for uniformity */
+  text-align: center;
+  user-select: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+}
+
+/* Colors */
+.difficulty-button.easy {
+  background-color: #28a745; /* green */
+}
+
+.difficulty-button.medium {
+  background-color: #ffc107; /* yellow */
+  color: black;
+}
+
+.difficulty-button.hard {
+  background-color: #dc3545; /* red */
+}
+
+/* Hover animation */
+.difficulty-button:hover {
+  transform: scale(1.1);
+}
+
+.difficulty-button.easy:hover {
+  background-color: #218838; /* darker green */
+}
+
+.difficulty-button.medium:hover {
+  background-color: #e0a800; /* darker yellow */
+  color: black;
+}
+
+.difficulty-button.hard:hover {
+  background-color: #c82333; /* darker red */
+}
+
+.difficulty-title {
+  color: #333;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  user-select: none;
+  text-align: center;
+}
+
+.difficulty-button.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  background-color: gray !important;
+  cursor: not-allowed;
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px;
+  position: absolute;
+  z-index: 1;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.9em;
+  pointer-events: none;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+      
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px;
+  position: absolute;
+  z-index: 1;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.9em;
+  pointer-events: none;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.difficulty-button.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}

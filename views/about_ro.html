@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../shared/about.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+    <title>The Game of Superheroes</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo"/>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+        <div class="menu">
+          <li><a href="/home">Acasă</a></li>
+          <li><a href="/profile">Profil</a></li>
+          <li class="quizzes">
+            <a href="/quizzes">Teste</a>
+          </li>
+          <li><a href="/about">Despre noi</a></li>
+          <li><a href="/logout">Deconectează-te</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Schimbă în engleză" title="Schimbă în engleză">
+              🇬🇧
+            </button>
+          </li>
+        </div>
+      </ul>
+    </nav>
+    <div class="container">
+      <h1 class="section-header">Despre noi</h1>
+      <p>
+        La The Game of SuperHeroes, credem că învățarea devine mai captivantă atunci când este combinată cu aventura, strategia și eroii inspirați din știință, artă, istorie și tehnologie. Jocul nostru sprijină adolescenții în explorarea lumii cunoașterii printr-un format dinamic plin de provocări și motivație.
+      </p>
+      <h2 class="section-header">Misiunea noastră</h2>
+      <p>
+        Misiunea noastră este să încurajăm comunicarea constructivă, gândirea critică și curiozitatea intelectuală în rândul adolescenților printr-un joc web educativ și accesibil.
+      </p>
+      <h2 class="section-header">Contactează-ne</h2>
+      <p>
+        Dacă ai întrebări, sugestii sau feedback, te rugăm să ne scrii la thegameofsuperheroes.help@gmail.com.
+      </p>
+    </div>
+    <script>
+      function switchLanguage() {
+        fetch("/about", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "english" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+  </body>
+</html>

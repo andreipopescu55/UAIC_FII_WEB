@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Game of Superheroes</title>
+    <link rel="stylesheet" href="../shared/profile.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo"/>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+        <div class="menu">
+          <li><a href="/home">Acasă</a></li>
+          <li><a href="/profile">Profil</a></li>
+          <li class="quizzes">
+            <a href="/quizzes">Teste</a>
+          </li>
+          <li><a href="/about">Despre noi</a></li>
+          <li><a href="/logout">Deconectează-te</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Schimbă în engleză" title="Schimbă în engleză">
+              🇬🇧
+            </button>
+          </li>
+        </div>
+      </ul>
+    </nav>
+
+    <main class="profile-container container main-container">
+    </main>
+
+    <div class="container">
+      <h2>Cele mai mari scoruri de la teste</h2>
+      <div class="scores-list">
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function() {
+        const userContainer = $('.profile-container.main-container');
+        const scoresContainer = $('.scores-list');
+
+        function fetchUser() {
+          $.ajax({
+            url: '/api/user',
+            method: 'GET',
+            dataType: 'json',
+            success: function(response) {
+              const userHTML = `
+                <div class="card">
+                  <div class="name">${response.username}</div>
+                  <div class="separator"></div>
+                  <ul class="user-details">
+                    <li class="occupation">${response.occupation}</li>
+                    <li class="country">${response.country}</li>
+                  </ul>
+                </div>
+              `;
+              userContainer.html(userHTML);
+            },
+            error: function(error) {
+              console.error('Error fetching user:', error);
+            }
+          });
+        }
+
+        function fetchScores() {
+          $.ajax({
+            url: '/api/userscores',
+            method: 'GET',
+            dataType: 'json',
+            success: function(scores) {
+              const difficulties = ['easy', 'medium', 'hard'];
+              const scoreMap = { easy: 0, medium: 0, hard: 0 };
+
+              scores.forEach(score => {
+                if (scoreMap.hasOwnProperty(score.quizzesDifficulty)) {
+                  scoreMap[score.quizzesDifficulty] = score.score;
+                }
+              });
+
+              const scoresHTML = difficulties.map(diff => `
+                <div class="score-item">
+                  <strong>${tr(diff.charAt(0).toUpperCase() + diff.slice(1))}:</strong> ${scoreMap[diff]} puncte
+                </div>
+              `).join('');
+
+              scoresContainer.html(scoresHTML);
+            },
+            error: function(error) {
+              console.error('Error fetching user scores:', error);
+            }
+          });
+        }
+        
+        function tr(difficulty) {
+          if (difficulty === "Easy")
+            return "Ușor";
+          if (difficulty === "Medium")
+            return "Mediu";
+          return "Greu"
+        }
+
+        fetchUser();
+        fetchScores();
+      });
+
+      function switchLanguage() {
+        fetch("/profile", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "english" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+     
+  </body>
+
+</html>

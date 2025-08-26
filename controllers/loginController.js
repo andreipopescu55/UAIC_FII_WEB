@@ -1,0 +1,114 @@
+const jwt = require("jsonwebtoken");
+const Utils = require("../utils");
+const User = require("../models/userModel")
+const bcrypt = require('bcrypt')
+
+require("dotenv").config();
+
+let loginController = {};
+
+loginController.loginGet = (req, res, language) => {
+  const token = req.headers.cookie?.replace("token=", "") || "";
+  
+  if (token) {
+    console.log("Already logged in");
+    Utils.redirectTo("/home", res);
+    return;
+  }
+  else {
+    if (language === "romanian") {
+      Utils.sendResources(req, res, "./views/login_ro.html");
+    } else {
+      Utils.sendResources(req, res, "./views/login.html");
+    }
+  }
+};
+loginController.registerGet = (req, res, language) => {
+  const token = req.headers.cookie?.replace("token=", "") || "";
+  
+  if (token) {
+    console.log("Already logged in");
+    Utils.redirectTo("/home", res);
+    return;
+  }
+  else {
+    if (language === "romanian") {
+      Utils.sendResources(req, res, "./views/register_ro.html");
+    } else {
+      Utils.sendResources(req, res, "./views/register.html");
+    }
+  }
+};
+
+loginController.loginPost = (req, res) => {
+    let body = "";
+    req.on("data", (chunk) => {
+      body += chunk.toString();
+    });
+    req.on("end",  async () => {
+        const { email, password } = parseFormData(body);
+        const user = await User.findByEmail(email);
+        if (bcrypt.compareSync(password, user.password)){
+            let { token } = req.headers.cookie || "";
+            if (token) {
+                res.setHeader("Set-Cookie", "token=; Max-Age=0");
+            }
+            token = jwt.sign({ id: user._id}, process.env.JWT_KEY);
+            res.setHeader(
+              "Set-Cookie",
+              `token=${token}; HttpOnly; Max-Age=${1 * 60 * 60 * 1000}`
+            );
+            Utils.redirectTo("/home", res);
+        } else {
+            res.statusCode = 401;
+            res.end("Invalid credentials");
+        }
+  });
+};
+
+loginController.registerPost = (req, res) => {
+    let body = "";
+    req.on("data", (chunk) => {
+        body += chunk;
+    });
+    req.on("end", async () => {
+        const {  firstName, lastName, username , country, occupation, email, password } = parseFormData(body);
+        const findUserByEmail = await User.findByEmail(email);
+        if (findUserByEmail){
+            res.statusCode = 401;
+            res.end("An account using this email already exists");
+        } else {
+            const findUserByUsername = await User.findByUsername(username);
+            if (findUserByUsername){
+              res.statusCode = 401;
+              res.end("An account using this username already exists");
+            } else {
+              const hashedPassword = await bcrypt.hash(password, 10);
+              const user = new User(firstName, lastName, username, country, occupation, email, hashedPassword);
+              user.save();
+              res.statusCode = 302;
+              Utils.redirectTo("/login", res);
+              res.end();
+            } 
+        }
+    });
+};
+
+loginController.logout = (req, res) => {
+  res.setHeader("Set-Cookie", "token=; Max-Age=0");
+  Utils.redirectTo("/login", res);
+};
+
+function parseFormData(formData) {
+    const data = {};
+    const formFields = formData.split("&");
+  
+    for (let i = 0; i < formFields.length; i++) {
+      const [key, value] = formFields[i].split("=");
+      data[key] = decodeURIComponent(value);
+    }
+  
+    return data;
+  }
+
+module.exports = loginController;

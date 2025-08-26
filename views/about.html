@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../shared/about.css" />
+    <link rel="stylesheet" href="../shared/navbar.css" />
+    <title>The Game of Superheroes</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home" style="color: white; text-decoration: none">
+          <img src="../shared/imagini/logo-removebg-preview.png" alt="The Game of Superheroes Logo" />
+        </a>
+      </div>
+      <ul class="nav-links">
+        <input type="checkbox" id="checkbox_toggle" />
+        <label for="checkbox_toggle" class="hamburger">&#9776;</label>
+        <div class="menu">
+          <li><a href="/home">Home</a></li>
+          <li><a href="/profile">Profile</a></li>
+          <li class="quizzes"><a href="/quizzes">Quizzes</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/logout">Logout</a></li>
+          <li>
+            <button class="lang-btn" onclick="switchLanguage()" aria-label="Switch to Romanian" title="Switch to Romanian">
+              🇷🇴
+            </button>
+          </li>
+        </div>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <h1 class="section-header">About Us</h1>
+      <p>
+        At The Game of SuperHeroes, we believe that learning becomes more engaging when combined with adventure, strategy, and heroes inspired by science, art, history, and technology. Our game supports teenagers in exploring the world of knowledge through a dynamic format filled with challenges and motivation.
+      </p>
+      <h2 class="section-header">Our Mission</h2>
+      <p>
+        Our mission is to encourage constructive communication, critical thinking and intellectual curiosity among teenagers through an educational and accessible web game.
+      </p>
+      <h2 class="section-header">Contact Us</h2>
+      <p>
+        If you have any questions, suggestions, or feedback, please feel free to write to us at thegameofsuperheroes.help@gmail.com.
+      </p>
+    </div>
+
+    <script>
+      function switchLanguage() {
+        fetch("/about", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ lang: "romanian" }),
+        })
+          .then(() => location.reload())
+          .catch((err) => console.error("Language switch failed", err));
+      }
+    </script>
+  </body>
+</html>
